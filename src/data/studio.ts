@@ -83,8 +83,8 @@ export const STUDIO_INFO = {
     {
       id: 'instagram',
       label: 'Instagram',
-      handle: '@yassinemseddi.architecte [Lien à configurer]',
-      href: 'https://www.instagram.com/',
+      handle: '@yassine.mseddi_architecte',
+      href: 'https://www.instagram.com/yassine.mseddi_architecte/',
     },
     {
       id: 'linkedin',
