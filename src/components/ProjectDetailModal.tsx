@@ -144,6 +144,8 @@ export function ProjectDetailModal({
               src={project.coverImage}
               alt={project.coverAlt}
               priority
+              fetchPriority="high"
+              sizes="(max-width: 1440px) calc(100vw - 40px), 1328px"
               fallbackTitle={project.title}
               className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
             />
@@ -242,6 +244,11 @@ export function ProjectDetailModal({
                             <ArchImage
                               src={item.src}
                               alt={item.alt}
+                              sizes={
+                                isLeadWide
+                                  ? '(max-width: 1440px) calc(100vw - 40px), 1328px'
+                                  : '(max-width: 767px) calc(100vw - 40px), (max-width: 1440px) calc(50vw - 56px), 640px'
+                              }
                               fallbackTitle={project.title}
                               className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                             />
@@ -270,6 +277,7 @@ export function ProjectDetailModal({
                           <ArchImage
                             src={item.src}
                             alt={item.alt}
+                            sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 420px"
                             fallbackTitle={project.title}
                             className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                           />
@@ -355,11 +363,14 @@ export function ProjectDetailModal({
             </div>
 
             <div className="flex-1 flex items-center justify-center my-6 overflow-hidden">
-              <img
+              <ArchImage
                 src={project.gallery[lightboxIndex].src}
                 alt={project.gallery[lightboxIndex].alt}
-                referrerPolicy="no-referrer"
-                className="max-h-[75vh] w-auto max-w-full object-contain"
+                priority
+                fetchPriority="high"
+                sizes="95vw"
+                fallbackTitle={project.title}
+                className="max-h-[75vh] h-auto w-auto max-w-full object-contain"
               />
             </div>
 

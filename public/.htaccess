@@ -3,6 +3,8 @@
   AddType application/wasm .wasm
   AddType text/css .css
   AddType application/json .json
+  AddType image/avif .avif
+  AddType image/webp .webp
 </IfModule>
 
 <IfModule mod_headers.c>

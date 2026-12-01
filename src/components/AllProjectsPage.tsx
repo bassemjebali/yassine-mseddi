@@ -235,7 +235,7 @@ export function AllProjectsPage({
             </div>
 
             <div className="divide-y divide-[#C1C4C8]">
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, index) => (
                 <button
                   key={project.id}
                   type="button"
@@ -251,6 +251,9 @@ export function AllProjectsPage({
                       <ArchImage
                         src={project.coverImage}
                         alt={project.coverAlt}
+                        priority={index < 4}
+                        fetchPriority={index < 2 ? 'high' : 'auto'}
+                        sizes="80px"
                         fallbackTitle={project.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
@@ -309,6 +312,9 @@ export function AllProjectsPage({
                     <ArchImage
                       src={project.coverImage}
                       alt={project.coverAlt}
+                      priority={index < 3}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 440px"
                       fallbackTitle={project.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
@@ -358,6 +364,9 @@ export function AllProjectsPage({
                     <ArchImage
                       src={project.coverImage}
                       alt={project.coverAlt}
+                      priority={index < 3}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 440px"
                       fallbackTitle={project.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />

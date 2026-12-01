@@ -36,6 +36,8 @@ export function HeroSection() {
           src={HERO_MEDIA.src}
           alt={HERO_MEDIA.alt}
           priority
+          fetchPriority="high"
+          sizes="100vw"
           fallbackTitle={STUDIO_INFO.brandName}
           className="w-full h-full object-cover object-center"
         />

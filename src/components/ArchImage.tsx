@@ -1,11 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { IMAGE_MANIFEST } from '../data/imageManifest';
 
 interface ArchImageProps {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  fetchPriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
   fallbackTitle?: string;
+}
+
+function buildSrcSet(basePath: string, widths: number[], ext: 'avif' | 'webp'): string {
+  return widths.map((w) => `${basePath}-${w}.${ext} ${w}w`).join(', ');
 }
 
 export function ArchImage({
@@ -13,9 +20,20 @@ export function ArchImage({
   alt,
   className = '',
   priority = false,
+  fetchPriority,
+  sizes = '100vw',
   fallbackTitle,
 }: ArchImageProps) {
+  const [useOriginalFallback, setUseOriginalFallback] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setUseOriginalFallback(false);
+    setHasError(false);
+  }, [src]);
+
+  const meta = IMAGE_MANIFEST[src];
+  const resolvedFetchPriority = fetchPriority ?? (priority ? 'high' : 'auto');
 
   if (hasError) {
     return (
@@ -44,14 +62,62 @@ export function ArchImage({
     );
   }
 
+  const handleImgError = () => {
+    if (meta && !useOriginalFallback) {
+      setUseOriginalFallback(true);
+    } else {
+      setHasError(true);
+    }
+  };
+
+  if (meta && !useOriginalFallback) {
+    const fallbackSrc = meta.webp
+      ? `${meta.basePath}-${meta.widths[meta.widths.length - 1]}.webp`
+      : src;
+
+    return (
+      <picture className="contents">
+        {meta.avif && (
+          <source
+            type="image/avif"
+            srcSet={buildSrcSet(meta.basePath, meta.widths, 'avif')}
+            sizes={sizes}
+          />
+        )}
+        {meta.webp && (
+          <source
+            type="image/webp"
+            srcSet={buildSrcSet(meta.basePath, meta.widths, 'webp')}
+            sizes={sizes}
+          />
+        )}
+        <img
+          src={fallbackSrc}
+          alt={alt}
+          width={meta.width}
+          height={meta.height}
+          referrerPolicy="no-referrer"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={resolvedFetchPriority}
+          onError={handleImgError}
+          className={className}
+        />
+      </picture>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={alt}
+      width={meta?.width}
+      height={meta?.height}
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
-      onError={() => setHasError(true)}
+      fetchPriority={resolvedFetchPriority}
+      onError={handleImgError}
       className={className}
     />
   );

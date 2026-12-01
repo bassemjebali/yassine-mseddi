@@ -95,7 +95,7 @@ export function ServicesSection({ onOpenTeamPage }: ServicesSectionProps) {
           <button
             type="button"
             onClick={onOpenTeamPage}
-            className="min-h-[46px] px-8 py-3.5 border border-[#C1C4C8] text-[#F5F6F7] text-[13px] tracking-[0.06em] font-medium hover:bg-[#EFEDDA] hover:text-[#101B3A] hover:border-[#EFEDDA] transition-colors inline-flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer group"
+            className="min-h-[46px] px-8 py-3.5 border border-[#EFEDDA] bg-[#EFEDDA] text-[#101B3A] text-[13px] tracking-[0.06em] font-medium transition-colors inline-flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer group"
           >
             <span>Notre équipe</span>
             <ArrowRight

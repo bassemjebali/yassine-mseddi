@@ -127,6 +127,8 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
                     src={member.image}
                     alt={`${member.name} — ${member.role}`}
                     priority={index < 3}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 420px"
                     fallbackTitle={member.name}
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                   />

@@ -14,3 +14,23 @@
 
 /*.wasm
   Content-Type: application/wasm
+
+/*.avif
+  Content-Type: image/avif
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/opt/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/aistudio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/team/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/src/assets/*
+  Cache-Control: public, max-age=31536000, immutable
