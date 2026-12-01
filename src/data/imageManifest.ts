@@ -21,66 +21,6 @@ export const IMAGE_MANIFEST: Record<string, OptimizedImageMeta> = {
     "avif": true,
     "webp": true
   },
-  "/assets/aistudio/Capture_d__cran_2026-11-29_150734_96398972.png": {
-    "width": 787,
-    "height": 522,
-    "widths": [
-      160,
-      480,
-      787
-    ],
-    "basePath": "/assets/opt/capture_d__cran_2026-11-29_150734_96398972_6afd0d",
-    "avif": true,
-    "webp": true
-  },
-  "/assets/aistudio/Capture_d__cran_2026-11-29_150824_ed73a40a.png": {
-    "width": 600,
-    "height": 382,
-    "widths": [
-      160,
-      480,
-      600
-    ],
-    "basePath": "/assets/opt/capture_d__cran_2026-11-29_150824_ed73a40a_bdf7cc",
-    "avif": true,
-    "webp": true
-  },
-  "/assets/aistudio/Capture_d__cran_2026-11-29_150750_7f7ee8fe.png": {
-    "width": 600,
-    "height": 333,
-    "widths": [
-      160,
-      480,
-      600
-    ],
-    "basePath": "/assets/opt/capture_d__cran_2026-11-29_150750_7f7ee8fe_f9de8b",
-    "avif": true,
-    "webp": true
-  },
-  "/assets/aistudio/Capture_d__cran_2026-11-29_150844_6fff8d32.png": {
-    "width": 685,
-    "height": 383,
-    "widths": [
-      160,
-      480,
-      685
-    ],
-    "basePath": "/assets/opt/capture_d__cran_2026-11-29_150844_6fff8d32_acd931",
-    "avif": true,
-    "webp": true
-  },
-  "/assets/aistudio/Capture_d__cran_2026-11-29_150808_31d2bb6a.png": {
-    "width": 677,
-    "height": 340,
-    "widths": [
-      160,
-      480,
-      677
-    ],
-    "basePath": "/assets/opt/capture_d__cran_2026-11-29_150808_31d2bb6a_a938f7",
-    "avif": true,
-    "webp": true
-  },
   "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__29__f686727b.png": {
     "width": 960,
     "height": 540,
@@ -315,6 +255,72 @@ export const IMAGE_MANIFEST: Record<string, OptimizedImageMeta> = {
       232
     ],
     "basePath": "/assets/opt/mariem-kachour_1f0199",
+    "avif": true,
+    "webp": true
+  },
+  "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__43__b1c2bd17.png": {
+    "width": 1188,
+    "height": 784,
+    "widths": [
+      160,
+      480,
+      768,
+      1024,
+      1188
+    ],
+    "basePath": "/assets/opt/yassine_mseddi_architecte_pr_sentation__43_39be1f",
+    "avif": true,
+    "webp": true
+  },
+  "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__46__a8ae8a5b.png": {
+    "width": 901,
+    "height": 574,
+    "widths": [
+      160,
+      480,
+      768,
+      901
+    ],
+    "basePath": "/assets/opt/yassine_mseddi_architecte_pr_sentation__46_d29765",
+    "avif": true,
+    "webp": true
+  },
+  "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__44__4d1135f6.png": {
+    "width": 901,
+    "height": 507,
+    "widths": [
+      160,
+      480,
+      768,
+      901
+    ],
+    "basePath": "/assets/opt/yassine_mseddi_architecte_pr_sentation__44_aa6465",
+    "avif": true,
+    "webp": true
+  },
+  "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__47__17fa422c.png": {
+    "width": 1020,
+    "height": 574,
+    "widths": [
+      160,
+      480,
+      768,
+      1020
+    ],
+    "basePath": "/assets/opt/yassine_mseddi_architecte_pr_sentation__47_859b5d",
+    "avif": true,
+    "webp": true
+  },
+  "/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__45__9d709499.png": {
+    "width": 1020,
+    "height": 512,
+    "widths": [
+      160,
+      480,
+      768,
+      1020
+    ],
+    "basePath": "/assets/opt/yassine_mseddi_architecte_pr_sentation__45_8c4c36",
     "avif": true,
     "webp": true
   }
