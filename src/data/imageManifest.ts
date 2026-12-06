@@ -207,17 +207,6 @@ export const IMAGE_MANIFEST: Record<string, OptimizedImageMeta> = {
     "avif": false,
     "webp": true
   },
-  "/assets/team/hadil-lajmi.png": {
-    "width": 232,
-    "height": 236,
-    "widths": [
-      232
-    ],
-    "thumbWidth": null,
-    "basePath": "/assets/opt/hadil-lajmi_df60b5",
-    "avif": false,
-    "webp": true
-  },
   "/assets/team/tayma-smaoui.png": {
     "width": 232,
     "height": 236,

@@ -30,26 +30,20 @@ const TEAM_MEMBERS: TeamMemberProfile[] = [
   },
   {
     number: '03',
-    name: 'Yasmine Charfi',
-    role: 'Architecte Senior',
+    name: 'Tayma SMAOUI',
+    role: 'Architecte d’intérieur',
     image: '/assets/team/yasmine-charfi.png',
   },
   {
     number: '04',
-    name: 'Hadil Lajmi',
-    role: 'Architecte Senior',
-    image: '/assets/team/hadil-lajmi.png',
-  },
-  {
-    number: '05',
-    name: 'Tayma SMAOUI',
+    name: 'Mariem Kachour',
     role: 'Architecte d’intérieur',
     image: '/assets/team/tayma-smaoui.png',
   },
   {
-    number: '06',
-    name: 'Mariem Kachour',
-    role: 'Architecte d’intérieur',
+    number: '05',
+    name: 'Hadil Lajmi',
+    role: 'Architecte Senior',
     image: '/assets/team/mariem-kachour.png',
   },
 ];
@@ -99,7 +93,7 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
 
             <p className="lg:col-span-6 text-[15px] sm:text-base lg:text-[17px] leading-[1.8] text-[#2B2E33]/85">
               L&apos;agence s&apos;appuie au quotidien sur une équipe pluridisciplinaire et
-              dynamique de trois jeunes architectes collaborateurs et de deux architectes
+              dynamique de deux jeunes architectes collaborateurs et de deux architectes
               d’intérieur. Ce pôle créatif permet de croiser les regards, d&apos;allier rigueur
               technique et fraîcheur conceptuelle, et de garantir à nos clients une très grande
               réactivité à toutes les étapes de leur projet.
@@ -107,7 +101,7 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
           </div>
         </motion.section>
 
-        {/* 2. Team Gallery — Six Individual Profiles */}
+        {/* 2. Team Gallery — Five Individual Profiles */}
         <section aria-label="Membres de l’équipe" className="mt-12 sm:mt-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 xl:gap-x-10 gap-y-12 sm:gap-y-16">
             {TEAM_MEMBERS.map((member, index) => (

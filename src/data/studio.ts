@@ -67,7 +67,7 @@ export const STUDIO_INFO = {
   wordmark: 'Yassine Mseddi',
   foundedYear: '2013',
   coordinates: "34°44'N · 10°45'E",
-  statement: 'Nous bâtissons des rêves depuis 2013.',
+  statement: 'Nous bâtissons des rêves depuis 2016.',
   philosophy: "L'Harmonie entre Héritage et Modernité.",
   city: 'Sfax, Tunisie',
   addressPlaceholder: 'Sfax, Tunisie — [Adresse exacte du studio à compléter]',
