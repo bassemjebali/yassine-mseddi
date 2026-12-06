@@ -168,7 +168,7 @@ export const PROJECTS: ArchitecturalProject[] = [
     location: 'Tunis, Tunisia',
     yearLabel: 'Pôle industriel & tertiaire',
     surfaceLabel: 'Tunis · Automobile & Logistique',
-    coverImage: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__43__b1c2bd17.png',
+    coverImage: '/assets/aistudio/complexe-industriel-01.png',
     coverAlt:
       'Complexe Industriel à Tunis : volumétrie orthogonale blanche avec panneaux noirs, accents jaune vif et brise-soleil horizontaux métalliques',
     layoutHint: 'panoramic',
@@ -192,33 +192,33 @@ export const PROJECTS: ArchitecturalProject[] = [
       'Brise-soleil horizontaux métalliques filtrant l’ensoleillement direct sur les larges baies vitrées.',
     gallery: [
       {
-        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__43__b1c2bd17.png',
+        src: '/assets/aistudio/complexe-industriel-01.png',
         alt: 'Vue d’ensemble du Complexe Industriel au crépuscule avec façade blanche, panneaux noirs et éclairage chaleureux des baies vitrées',
         caption: 'Perspective principale au crépuscule : dialogue entre volumes blancs, panneaux noirs et baies vitrées illuminées.',
         aspect: '16/9',
       },
       {
-        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__46__a8ae8a5b.png',
+        src: '/assets/aistudio/complexe-industriel-02.png',
+        alt: 'Perspective d’angle du Complexe Industriel en lumière crépusculaire soulignant le totem d’entrée, le parvis et les brise-soleil métalliques',
+        caption: 'Vue d’angle en lumière crépusculaire sur le parvis d’accueil, le totem signalétique et l’alignement paysager.',
+        aspect: '16/9',
+      },
+      {
+        src: '/assets/aistudio/complexe-industriel-03.png',
+        alt: 'Vue diurne du Complexe Industriel montrant l’enseigne sur façade blanche, les jardinières intégrées et l’esplanade de stationnement',
+        caption: 'Perspective diurne : volumétrie orthogonale sous lumière naturelle, loggia végétalisée et accès visiteurs.',
+        aspect: '16/9',
+      },
+      {
+        src: '/assets/aistudio/complexe-industriel-04.png',
         alt: 'Élévation frontale du Complexe Industriel mettant en valeur la passerelle centrale et l’esplanade aux drapeaux internationaux',
         caption: 'Élévation frontale : équilibre des deux corps bâtis reliés par la passerelle vitrée et parvis pavoisé.',
         aspect: '4/3',
       },
       {
-        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__44__4d1135f6.png',
-        alt: 'Perspective d’angle du Complexe Industriel en lumière crépusculaire soulignant le totem d’entrée et les brise-soleil métalliques',
-        caption: 'Vue d’angle en lumière crépusculaire sur le parvis d’accueil, le totem signalétique et l’alignement paysager.',
-        aspect: '16/9',
-      },
-      {
-        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__47__17fa422c.png',
+        src: '/assets/aistudio/complexe-industriel-05.png',
         alt: 'Détail de la façade principale avec brise-soleil horizontaux métalliques, muret jaune vif et drapeaux internationaux',
         caption: 'Séquence d’entrée : brise-soleil horizontaux métalliques, mur végétalisé et soubassement identitaire jaune vif.',
-        aspect: '16/9',
-      },
-      {
-        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__45__9d709499.png',
-        alt: 'Vue diurne du Complexe Industriel montrant l’enseigne sur façade blanche, les jardinières suspendues et l’esplanade de stationnement',
-        caption: 'Perspective diurne : volumétrie orthogonale sous lumière naturelle, loggia végétalisée et accès visiteurs.',
         aspect: '16/9',
       },
     ],

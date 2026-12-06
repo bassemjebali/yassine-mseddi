@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, X, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { PROJECTS, type ArchitecturalProject } from '../data/studio';
+import { IMAGE_MANIFEST } from '../data/imageManifest';
 import { ArchImage } from './ArchImage';
 
 interface ProjectDetailModalProps {
@@ -216,10 +217,12 @@ export function ProjectDetailModal({
                 {standardItems.length > 0 && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
                     {standardItems.map(({ item, idx }, standardIdx) => {
+                      const itemMeta = IMAGE_MANIFEST[item.src];
                       const isLeadWide =
                         !hasMixedPortraitSection &&
                         standardIdx === 0 &&
-                        standardItems.length % 2 === 1;
+                        standardItems.length % 2 === 1 &&
+                        (itemMeta?.width ?? 0) >= 1000;
                       return (
                         <figure
                           key={`${item.src}-${idx}`}

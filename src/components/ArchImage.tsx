@@ -8,11 +8,8 @@ interface ArchImageProps {
   priority?: boolean;
   fetchPriority?: 'high' | 'low' | 'auto';
   sizes?: string;
+  variant?: 'full' | 'thumb';
   fallbackTitle?: string;
-}
-
-function buildSrcSet(basePath: string, widths: number[], ext: 'avif' | 'webp'): string {
-  return widths.map((w) => `${basePath}-${w}.${ext} ${w}w`).join(', ');
 }
 
 export function ArchImage({
@@ -21,7 +18,7 @@ export function ArchImage({
   className = '',
   priority = false,
   fetchPriority,
-  sizes = '100vw',
+  variant = 'full',
   fallbackTitle,
 }: ArchImageProps) {
   const [useOriginalFallback, setUseOriginalFallback] = useState(false);
@@ -70,46 +67,16 @@ export function ArchImage({
     }
   };
 
-  if (meta && !useOriginalFallback) {
-    const fallbackSrc = meta.webp
-      ? `${meta.basePath}-${meta.widths[meta.widths.length - 1]}.webp`
-      : src;
-
-    return (
-      <picture className="contents">
-        {meta.avif && (
-          <source
-            type="image/avif"
-            srcSet={buildSrcSet(meta.basePath, meta.widths, 'avif')}
-            sizes={sizes}
-          />
-        )}
-        {meta.webp && (
-          <source
-            type="image/webp"
-            srcSet={buildSrcSet(meta.basePath, meta.widths, 'webp')}
-            sizes={sizes}
-          />
-        )}
-        <img
-          src={fallbackSrc}
-          alt={alt}
-          width={meta.width}
-          height={meta.height}
-          referrerPolicy="no-referrer"
-          loading={priority ? 'eager' : 'lazy'}
-          decoding={priority ? 'sync' : 'async'}
-          fetchPriority={resolvedFetchPriority}
-          onError={handleImgError}
-          className={className}
-        />
-      </picture>
-    );
+  let resolvedSrc = src;
+  if (meta && !useOriginalFallback && meta.webp) {
+    const targetWidth =
+      variant === 'thumb' && meta.thumbWidth ? meta.thumbWidth : meta.width;
+    resolvedSrc = `${meta.basePath}-${targetWidth}.webp`;
   }
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       width={meta?.width}
       height={meta?.height}

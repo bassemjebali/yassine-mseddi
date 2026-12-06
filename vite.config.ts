@@ -53,6 +53,26 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       enforceModuleMimePlugin(),
+      {
+        name: 'resolve-social-image-urls',
+        transformIndexHtml(html) {
+          const rawUrl =
+            process.env.URL ||
+            process.env.DEPLOY_PRIME_URL ||
+            process.env.SITE_URL ||
+            (process.env.VERCEL_PROJECT_PRODUCTION_URL
+              ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+              : '');
+          const siteUrl = rawUrl.replace(/\/+$/, '');
+          if (!siteUrl) {
+            return html.replace(
+              /\s*<meta property="og:image:secure_url"[^>]*>\r?\n?/g,
+              '\n',
+            );
+          }
+          return html.replace(/content="\/og-logo\.png"/g, `content="${siteUrl}/og-logo.png"`);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

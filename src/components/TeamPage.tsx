@@ -120,7 +120,7 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
                   delay: index * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group"
+                className="group w-full max-w-[290px] mx-auto sm:mx-0"
               >
                 <div className="w-full overflow-hidden bg-[#C1C4C8]/30 aspect-square">
                   <ArchImage
@@ -128,7 +128,6 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
                     alt={`${member.name} — ${member.role}`}
                     priority={index < 3}
                     fetchPriority={index === 0 ? 'high' : 'auto'}
-                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 420px"
                     fallbackTitle={member.name}
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                   />

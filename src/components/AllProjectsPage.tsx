@@ -253,7 +253,7 @@ export function AllProjectsPage({
                         alt={project.coverAlt}
                         priority={index < 4}
                         fetchPriority={index < 2 ? 'high' : 'auto'}
-                        sizes="80px"
+                        variant="thumb"
                         fallbackTitle={project.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
