@@ -146,7 +146,7 @@ export function ProjectDetailModal({
               alt={project.coverAlt}
               priority
               fetchPriority="high"
-              sizes="(max-width: 1440px) calc(100vw - 40px), 1328px"
+              sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1439px) calc(100vw - 112px), 1328px"
               fallbackTitle={project.title}
               className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
             />
@@ -249,8 +249,8 @@ export function ProjectDetailModal({
                               alt={item.alt}
                               sizes={
                                 isLeadWide
-                                  ? '(max-width: 1440px) calc(100vw - 40px), 1328px'
-                                  : '(max-width: 767px) calc(100vw - 40px), (max-width: 1440px) calc(50vw - 56px), 640px'
+                                  ? '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1439px) calc(100vw - 112px), 1328px'
+                                  : '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(50vw - 80px), 640px'
                               }
                               fallbackTitle={project.title}
                               className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
@@ -280,7 +280,11 @@ export function ProjectDetailModal({
                           <ArchImage
                             src={item.src}
                             alt={item.alt}
-                            sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 420px"
+                            sizes={
+                              portraitItems.length >= 3
+                                ? '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(33.333vw - 64px), 416px'
+                                : '(max-width: 639px) calc(100vw - 40px), (max-width: 1439px) calc(50vw - 80px), 640px'
+                            }
                             fallbackTitle={project.title}
                             className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                           />

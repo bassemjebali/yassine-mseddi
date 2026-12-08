@@ -1,6 +1,8 @@
 export type ProjectCategory =
   | 'Tous'
   | 'Industriel'
+  | 'Architecture professionnelle'
+  | 'Architecture sportive'
   | 'Propriété résidentielle';
 
 export interface ProjectGalleryItem {
@@ -412,6 +414,130 @@ export const PROJECTS: ArchitecturalProject[] = [
       },
     ],
     planVariant: 'coastal',
+  },
+  {
+    id: 'complexe-professionnel-r4',
+    number: '05',
+    title: 'Complexe Professionnel',
+    subtitle: 'Immeuble R+4 · Porte-à-faux blancs, bois & terrasses biophiliques',
+    category: 'Architecture professionnelle',
+    location: '',
+    yearLabel: 'Immeuble R+4 · Architecture professionnelle',
+    surfaceLabel: '',
+    coverImage: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__2__b96a6bf7.png',
+    coverAlt:
+      'Complexe Professionnel R+4 au crépuscule : porte-à-faux horizontaux blancs, sous-faces boisées, brise-soleil verticaux, entrée angulaire vitrée et plantations en cascade',
+    layoutHint: 'panoramic',
+    shortDescription:
+      'Un immeuble R+4 aux vastes façades vitrées rythmé par des porte-à-faux horizontaux blancs, sous-faces boisées, brise-soleil verticaux, entrée vitrée asymétrique et plantations en cascade.',
+    concept:
+      "Pour cet immeuble R+4, nous avons privilégié des lignes épurées et de vastes façades vitrées afin de maximiser la transparence et la lumière naturelle dans les espaces de travail.\n\nLe volume est rythmé par des porte-à-faux horizontaux blancs, contrastant élégamment avec la chaleur des sous-faces boisées et des brise-soleil verticaux qui habillent le rez-de-chaussée.\n\nL'entrée principale est marquée par une géométrie angulaire asymétrique en verre, créant une dynamique visuelle forte et un accueil contemporain depuis la rue.\n\nNous avons également tenu à intégrer une dimension biophilique avec des plantations en cascade sur chaque niveau, transformant les façades en véritables terrasses vivantes et respirantes.\n\nEnfin, la mise en lumière chaleureuse sous les corniches souligne subtilement ces strates architecturales et la végétation à la nuit tombée, affirmant la signature résolument moderne de notre approche pour ce complexe.",
+    exteriorDetails:
+      'Porte-à-faux horizontaux blancs à sous-faces boisées, vastes façades vitrées, brise-soleil verticaux au rez-de-chaussée, entrée principale à géométrie angulaire asymétrique en verre, plantations en cascade sur chaque niveau et éclairage chaleureux sous les corniches.',
+    interiorDetails:
+      'Espaces de travail baignés de lumière naturelle grâce aux vastes façades vitrées et à une transparence continue sur l’ensemble des niveaux R+4.',
+    materials: [
+      'Porte-à-faux blancs',
+      'Sous-faces & brise-soleil bois',
+      'Vitrage toute hauteur',
+      'Terrasses végétalisées',
+    ],
+    spatialPrinciple:
+      'Superposition de strates horizontales en porte-à-faux prolongées par des terrasses plantées au-dessus d’un socle rythmé de brise-soleil verticaux et d’un hall vitré asymétrique.',
+    climateResponse:
+      'Brise-soleil verticaux au rez-de-chaussée, protection solaire par porte-à-faux boisés et rafraîchissement biophilique par plantations en cascade.',
+    gallery: [
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__2__b96a6bf7.png',
+        alt: 'Façade frontale du Complexe Professionnel R+4 au crépuscule avec porte-à-faux blancs, brise-soleil verticaux et plantations en cascade',
+        caption: 'Façade principale R+4 : porte-à-faux horizontaux blancs, sous-faces boisées, brise-soleil verticaux et terrasses vivantes.',
+        aspect: '16/9',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__3__5e463663.png',
+        alt: 'Vue d’angle du Complexe Professionnel R+4 montrant l’éclairage chaleureux sous corniches et la continuité des façades vitrées',
+        caption: 'Perspective d’angle : mise en lumière chaleureuse sous les corniches soulignant les strates architecturales et la végétation.',
+        aspect: '4/3',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__1__be58d39e.png',
+        alt: 'Vue rapprochée en lumière dorée des porte-à-faux blancs, sous-faces en bois, brise-soleil verticaux et cascade végétale du Complexe Professionnel',
+        caption: 'Détail des matières : contraste entre l’enduit blanc, la chaleur des sous-faces boisées et les brise-soleil verticaux.',
+        aspect: '3/4',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__4__82f69eed.png',
+        alt: 'Entrée principale du Complexe Professionnel R+4 marquée par une géométrie angulaire asymétrique en verre et des palmiers illuminés',
+        caption: 'Accueil depuis la rue : géométrie angulaire asymétrique en verre et dialogue avec le socle boisé.',
+        aspect: '4/3',
+      },
+    ],
+    planVariant: 'threshold',
+  },
+  {
+    id: 'complexe-sportif-la-casa-del-padel',
+    number: '06',
+    title: 'Complexe Sportif — La Casa Del Padel',
+    subtitle: 'Padel Club · Infrastructure sportive & design intérieur industriel',
+    category: 'Architecture sportive',
+    location: 'Sfax, Tunisie',
+    yearLabel: 'Clubhouse & Terrains de Padel',
+    surfaceLabel: 'Sfax · Architecture sportive',
+    coverImage: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__5__c1dd513f.png',
+    coverAlt:
+      'Façade principale du Complexe Sportif La Casa Del Padel à Sfax : bâtiment d’accueil aux lignes épurées, claire-voie verticale, larges baies vitrées et arbres alignés',
+    layoutHint: 'panoramic',
+    shortDescription:
+      'À Sfax, une infrastructure sportive contemporaine alliant clubhouse largement vitré ouvert sur des courts de padel arborés, design intérieur industriel contrasté sombre et jaune, et balcons panoramiques.',
+    concept:
+      "Pour ce nouveau Padel Club, nous avons conçu une infrastructure sportive moderne, où le bâtiment d'accueil aux lignes épurées annonce d'emblée l'ambiance dynamique du lieu.\n\nLa façade largement vitrée assure une transition fluide entre le clubhouse et les multiples courts de padel, soigneusement aménagés et arborés à l'arrière du complexe.\n\nÀ l'intérieur, nous avons pris le parti d'un design au caractère industriel, jouant sur le contraste puissant entre des plafonds et menuiseries sombres et des éléments d'un jaune éclatant.\n\nCette identité chromatique forte se matérialise à travers des agencements sur mesure, tels que l'escalier sculptural en tôle perforée ou les lavabos aux géométries audacieuses.\n\nEnfin, les sportifs bénéficient de vastes espaces de détente en balcon, dotés de grandes baies vitrées pour inonder les intérieurs de lumière naturelle et offrir des vues dégagées sur l'ensemble du site.",
+    exteriorDetails:
+      'Bâtiment d’accueil aux lignes épurées, portique monumental à claire-voie verticale et enseigne lumineuse, façade traversante largement vitrée vers les courts de padel aménagés et arborés, et vastes balcons à garde-corps vitrés.',
+    interiorDetails:
+      'Design au caractère industriel associant plafonds et menuiseries noirs à des éléments jaune éclatant, escalier sculptural en tôle perforée sur mesure, lavabos géométriques et espaces de détente baignés de lumière naturelle.',
+    materials: [
+      'Menuiseries & plafonds sombres',
+      'Tôle perforée jaune éclatant',
+      'Vitrage panoramique',
+      'Enduit architectural & garde-corps verre',
+    ],
+    spatialPrinciple:
+      'Clubhouse traversant à double niveau formant seuil entre le parvis d’accueil et l’allée arborée distribuant les courts de padel.',
+    climateResponse:
+      'Larges porte-à-faux abritant les terrasses et balcons en surplomb, claire-voie verticale filtrant l’ensoleillement et végétation alignée rafraîchissant l’allée centrale.',
+    gallery: [
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__5__c1dd513f.png',
+        alt: 'Façade frontale du bâtiment d’accueil du Complexe Sportif La Casa Del Padel à Sfax avec enseigne lumineuse, claire-voie et larges vitrages',
+        caption: 'Bâtiment d’accueil : lignes épurées, claire-voie verticale et transparence annonçant les terrains à l’arrière.',
+        aspect: '16/9',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__6__1e926579.png',
+        alt: 'Vue aérienne d’ensemble des multiples courts de padel aménagés et arborés derrière le clubhouse de La Casa Del Padel',
+        caption: 'Plan de masse en perspective : transition fluide entre le clubhouse et les courts de padel aménagés et arborés.',
+        aspect: '16/9',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__7__6b2f18d0.png',
+        alt: 'Espace extérieur en balcon du Complexe Sportif La Casa Del Padel bordé de grandes baies vitrées noires et d’un garde-corps en verre',
+        caption: 'Espace de détente en balcon : grandes baies vitrées, plafond sombre et vue dégagée vers les palmiers et courts.',
+        aspect: '3/4',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__8__aacc25d9.png',
+        alt: 'Vue panoramique depuis le balcon supérieur sur les courts de padel bleus et les aménagements paysagers à Sfax',
+        caption: 'Belvédère sportif : vue plongeante depuis les espaces de détente sur l’ensemble des courts de padel.',
+        aspect: '4/3',
+      },
+      {
+        src: '/assets/aistudio/Yassine_Mseddi_Architecte_Pr_sentation__9__a2c1019e.png',
+        alt: 'Intérieur du clubhouse avec plafond noir, grandes baies vitrées et escalier sculptural en tôle perforée jaune éclatant',
+        caption: 'Design intérieur industriel : contraste entre plafond sombre, menuiseries noires et tôle perforée jaune éclatant.',
+        aspect: '4/3',
+      },
+    ],
+    planVariant: 'courtyard',
   },
 ];
 

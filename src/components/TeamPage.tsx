@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { ArchImage } from './ArchImage';
+import { ArrowLeft, ArrowUpRight, User } from 'lucide-react';
 
 interface TeamPageProps {
   onBackHome: () => void;
@@ -20,33 +19,73 @@ const TEAM_MEMBERS: TeamMemberProfile[] = [
     number: '01',
     name: 'Yassine Mseddi',
     role: 'Architecte principal',
-    image: '/assets/team/yassine-mseddi.png',
+    image: '/images/team/yassine-mseddi.webp',
   },
   {
     number: '02',
     name: 'Mohamed Ali DAMMAK',
     role: 'Architecte Senior',
-    image: '/assets/team/mohamed-ali-dammak.png',
+    image: '/images/team/mohamed-ali-dammak.webp',
   },
   {
     number: '03',
     name: 'Tayma SMAOUI',
     role: 'Architecte d’intérieur',
-    image: '/assets/team/yasmine-charfi.png',
+    image: '/images/team/tayma-smaoui.webp',
   },
   {
     number: '04',
     name: 'Mariem Kachour',
     role: 'Architecte d’intérieur',
-    image: '/assets/team/tayma-smaoui.png',
+    image: '/images/team/mariem-kachour.webp',
   },
   {
     number: '05',
     name: 'Hadil Lajmi',
     role: 'Architecte Senior',
-    image: '/assets/team/mariem-kachour.png',
+    image: '/images/team/hadil-lajmi.webp',
   },
 ];
+
+function TeamPortrait({
+  src,
+  alt,
+  priority,
+}: {
+  src: string;
+  alt: string;
+  priority: boolean;
+}) {
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
+  if (hasError) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="w-full h-full flex items-center justify-center bg-[#C1C4C8]/25 border border-[#C1C4C8] text-[#7B7F85]"
+      >
+        <User className="w-10 h-10 opacity-60" strokeWidth={1.1} aria-hidden="true" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      onError={() => setHasError(true)}
+      className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+    />
+  );
+}
 
 export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
   useEffect(() => {
@@ -117,13 +156,10 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
                 className="group w-full max-w-[290px] mx-auto sm:mx-0"
               >
                 <div className="w-full overflow-hidden bg-[#C1C4C8]/30 aspect-square">
-                  <ArchImage
+                  <TeamPortrait
                     src={member.image}
                     alt={`${member.name} — ${member.role}`}
                     priority={index < 3}
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    fallbackTitle={member.name}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                   />
                 </div>
 

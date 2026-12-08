@@ -56,7 +56,9 @@ export function Navbar({
     onNavigateSection(sectionId);
   };
 
-  const isOverHero = !forceSolidHeader && !scrolled && !mobileOpen;
+  const isOverHero = false;
+  void forceSolidHeader;
+  void scrolled;
 
   return (
     <>
@@ -67,25 +69,32 @@ export function Navbar({
             : 'bg-[#F5F6F7]/95 backdrop-blur-sm text-[#2B2E33] border-b border-[#C1C4C8]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 h-16 md:h-20 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
+          {/* Zone 1: Official Brand Logo */}
           <a
             href="#accueil"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('accueil');
             }}
-            className={`font-serif text-xl sm:text-2xl tracking-[0.02em] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-75 ${
-              isOverHero ? 'text-[#F5F6F7]' : 'text-[#2B2E33]'
-            }`}
+            aria-label="Yassine Mseddi Architecte — Accueil"
+            className="inline-flex items-center shrink-0 py-1"
           >
-            {STUDIO_INFO.wordmark}
+            <img
+              src="/assets/yassinelogof.webp"
+              alt="Yassine Mseddi Architecte"
+              width={1079}
+              height={185}
+              decoding="async"
+              fetchPriority="high"
+              className="h-7 sm:h-8 md:h-7 lg:h-9 xl:h-10 w-auto max-w-[180px] sm:max-w-[210px] lg:max-w-none object-contain object-left block select-none"
+            />
           </a>
 
           {/* Zone 2: Concise Navigation Links */}
           <nav
             aria-label="Navigation principale"
-            className="hidden md:flex items-center gap-7 lg:gap-10"
+            className="hidden md:flex items-center md:gap-4 lg:gap-8 xl:gap-10"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -148,7 +157,7 @@ export function Navbar({
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               className={`md:hidden w-11 h-11 flex items-center justify-center -mr-2 transition-opacity hover:opacity-75 ${
-                isOverHero || mobileOpen ? 'text-[#F5F6F7]' : 'text-[#2B2E33]'
+                isOverHero ? 'text-[#F5F6F7]' : 'text-[#2B2E33]'
               }`}
             >
               {mobileOpen ? (

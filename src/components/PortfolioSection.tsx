@@ -68,9 +68,8 @@ export function PortfolioSection({
                   <ArchImage
                     src={project.coverImage}
                     alt={project.coverAlt}
-                    priority={index < 2}
                     fetchPriority="auto"
-                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 440px"
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(33.333vw - 64px), 416px"
                     fallbackTitle={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />

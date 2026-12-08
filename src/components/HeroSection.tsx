@@ -39,7 +39,7 @@ export function HeroSection() {
           fetchPriority="high"
           sizes="100vw"
           fallbackTitle={STUDIO_INFO.brandName}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-[60%_50%] sm:object-[55%_50%] md:object-center"
         />
       </motion.div>
 

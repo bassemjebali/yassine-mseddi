@@ -18,6 +18,7 @@ export function ArchImage({
   className = '',
   priority = false,
   fetchPriority,
+  sizes,
   variant = 'full',
   fallbackTitle,
 }: ArchImageProps) {
@@ -68,15 +69,28 @@ export function ArchImage({
   };
 
   let resolvedSrc = src;
+  let resolvedSrcSet: string | undefined;
+  let resolvedSizes: string | undefined;
+
   if (meta && !useOriginalFallback && meta.webp) {
-    const targetWidth =
-      variant === 'thumb' && meta.thumbWidth ? meta.thumbWidth : meta.width;
-    resolvedSrc = `${meta.basePath}-${targetWidth}.webp`;
+    if (variant === 'thumb') {
+      resolvedSrc = meta.thumbSrc ?? meta.fullSrc;
+    } else {
+      resolvedSrc = meta.fullSrc;
+      if (meta.widths.length > 1) {
+        resolvedSrcSet = meta.widths
+          .map((w) => `${meta.basePath}-${w}.webp ${w}w`)
+          .join(', ');
+        resolvedSizes = sizes ?? '100vw';
+      }
+    }
   }
 
   return (
     <img
       src={resolvedSrc}
+      srcSet={resolvedSrcSet}
+      sizes={resolvedSizes}
       alt={alt}
       width={meta?.width}
       height={meta?.height}

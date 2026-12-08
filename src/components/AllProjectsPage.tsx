@@ -13,6 +13,8 @@ interface AllProjectsPageProps {
 const CATEGORIES: { value: ProjectCategory; label: string }[] = [
   { value: 'Tous', label: 'Tous les types' },
   { value: 'Industriel', label: 'Industriel' },
+  { value: 'Architecture professionnelle', label: 'Architecture professionnelle' },
+  { value: 'Architecture sportive', label: 'Architecture sportive' },
   { value: 'Propriété résidentielle', label: 'Propriété résidentielle' },
 ];
 
@@ -124,7 +126,7 @@ export function AllProjectsPage({
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                   role="listbox"
                   aria-label="Filtrer par type de projet"
-                  className="absolute left-0 top-full mt-2 w-60 bg-[#2B2E33] text-[#F5F6F7] py-1.5 z-30"
+                  className="absolute left-0 top-full mt-2 w-64 bg-[#2B2E33] text-[#F5F6F7] py-1.5 z-30"
                 >
                   {CATEGORIES.map((category) => {
                     const isSelected = activeCategory === category.value;
@@ -314,7 +316,7 @@ export function AllProjectsPage({
                       alt={project.coverAlt}
                       priority={index < 3}
                       fetchPriority={index === 0 ? 'high' : 'auto'}
-                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 440px"
+                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(33.333vw - 64px), 416px"
                       fallbackTitle={project.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
@@ -366,7 +368,7 @@ export function AllProjectsPage({
                       alt={project.coverAlt}
                       priority={index < 3}
                       fetchPriority={index === 0 ? 'high' : 'auto'}
-                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), 440px"
+                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(33.333vw - 64px), 416px"
                       fallbackTitle={project.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
