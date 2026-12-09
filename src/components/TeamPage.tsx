@@ -12,6 +12,8 @@ interface TeamMemberProfile {
   name: string;
   role: string;
   image: string;
+  objectPositionClass?: string;
+  wrapperClassName?: string;
 }
 
 const TEAM_MEMBERS: TeamMemberProfile[] = [
@@ -19,31 +21,33 @@ const TEAM_MEMBERS: TeamMemberProfile[] = [
     number: '01',
     name: 'Yassine Mseddi',
     role: 'Architecte principal',
-    image: '/images/team/yassine-mseddi.webp',
+    image: '/assets/aistudio/Capture_d__cran_2026-12-09_205328_e4f9fc6b.png',
   },
   {
     number: '02',
     name: 'Mohamed Ali DAMMAK',
     role: 'Architecte Senior',
-    image: '/images/team/mohamed-ali-dammak.webp',
+    image: '/assets/aistudio/Capture_d__cran_2026-12-09_205337_79c5e7af.png',
   },
   {
     number: '03',
     name: 'Tayma SMAOUI',
     role: 'Architecte d’intérieur',
-    image: '/images/team/tayma-smaoui.webp',
+    image: '/assets/aistudio/Capture_d__cran_2026-12-09_205555_13ed6d73.png',
+    wrapperClassName: 'scale-[1.015]',
   },
   {
     number: '04',
     name: 'Mariem Kachour',
     role: 'Architecte d’intérieur',
-    image: '/images/team/mariem-kachour.webp',
+    image: '/assets/aistudio/Capture_d__cran_2026-12-09_205308_c8d28150.png',
   },
   {
     number: '05',
     name: 'Hadil Lajmi',
     role: 'Architecte Senior',
-    image: '/images/team/hadil-lajmi.webp',
+    image: '/assets/aistudio/Capture_d__cran_2026-12-09_205241_49357636.png',
+    objectPositionClass: 'object-[center_40%]',
   },
 ];
 
@@ -51,10 +55,12 @@ function TeamPortrait({
   src,
   alt,
   priority,
+  objectPositionClass = 'object-top',
 }: {
   src: string;
   alt: string;
   priority: boolean;
+  objectPositionClass?: string;
 }) {
   const [hasError, setHasError] = useState(false);
 
@@ -82,7 +88,7 @@ function TeamPortrait({
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       onError={() => setHasError(true)}
-      className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+      className={`w-full h-full object-cover ${objectPositionClass} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]`}
     />
   );
 }
@@ -156,11 +162,14 @@ export function TeamPage({ onBackHome, onContactClick }: TeamPageProps) {
                 className="group w-full max-w-[290px] mx-auto sm:mx-0"
               >
                 <div className="w-full overflow-hidden bg-[#C1C4C8]/30 aspect-square">
-                  <TeamPortrait
-                    src={member.image}
-                    alt={`${member.name} — ${member.role}`}
-                    priority={index < 3}
-                  />
+                  <div className={`w-full h-full ${member.wrapperClassName ?? ''}`}>
+                    <TeamPortrait
+                      src={member.image}
+                      alt={`${member.name} — ${member.role}`}
+                      priority={index < 3}
+                      objectPositionClass={member.objectPositionClass}
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-4 flex items-baseline justify-between gap-4">

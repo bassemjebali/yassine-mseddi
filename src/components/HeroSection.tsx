@@ -39,14 +39,14 @@ export function HeroSection() {
           fetchPriority="high"
           sizes="100vw"
           fallbackTitle={STUDIO_INFO.brandName}
-          className="w-full h-full object-cover object-[60%_50%] sm:object-[55%_50%] md:object-center"
+          className="w-full h-full object-cover object-[52%_50%] md:object-center"
         />
       </motion.div>
 
-      {/* Measured flat charcoal contrast veil */}
+      {/* Measured architectural twilight gradient veil for crisp luminance & legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#2B2E33]/50 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-[#16181C]/75 via-[#2B2E33]/25 to-[#16181C]/35 pointer-events-none"
       />
 
       {/* Bottom Clean Magazine Composition */}

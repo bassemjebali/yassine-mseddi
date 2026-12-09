@@ -69,9 +69,145 @@ function buildDescriptiveSlug(relPath, usedSlugs) {
   const withoutExt = normalized.slice(0, -ext.length);
 
   let rawSlug = withoutExt;
-  const presentationMatch = path.basename(withoutExt).match(/^Yassine_Mseddi_Architecte_Pr_sentation__(\d+)__/i);
+  const artemisHashes = new Set(['4fc37227', '7e4aea27', 'ce3413bd', 'ee19a5ad', 'd77e4003']);
+  const heraHashes = new Set([
+    '39aaa2f1',
+    'bfc4edce',
+    '88e40e4f',
+    '7f362039',
+    '58df7e4e',
+    'ffeb4246',
+    '8a54b49e',
+  ]);
+  const demeterHashes = new Set([
+    '9f42cb24',
+    '83aa21f5',
+    'c273a63a',
+    '95d18c41',
+    '8941ea4f',
+    'd1687d98',
+  ]);
+  const hestiaHashes = new Set([
+    'aba5c2f9',
+    '0613b330',
+    '1d87d3d7',
+    'fcb25b83',
+    'f50c6bf2',
+  ]);
+  const aresHashes = new Set([
+    'b626222c',
+    'a7fd894a',
+    '43460c63',
+    '2005e756',
+    '5f55ecfa',
+    '344870e6',
+    'd12d2bab',
+    '0bb1ac53',
+    'bac78867',
+    'dba5670f',
+    '3a3f45a9',
+    'a9968db9',
+  ]);
+  const hebeHashes = new Set([
+    '20dd2c3a',
+    '0526ec13',
+    '6327184f',
+    '83a0099c',
+    '403cce61',
+  ]);
+  const persephoneHashes = new Set([
+    '5aee2890',
+    '4f024f52',
+    'b942235d',
+    '782610ba',
+    '969fef58',
+    'cc13a394',
+  ]);
+  const dionysosHashes = new Set([
+    '401c4c57',
+    'bf5049cc',
+    '6397233a',
+    '9e39375a',
+    '72612400',
+  ]);
+  const aphroditeHashes = new Set([
+    '89934660',
+    '40fc219b',
+    '8f286b69',
+  ]);
+  const rheaHashes = new Set([
+    '3006671e',
+    'e4d636b1',
+    'e3afe7cf',
+    'e35b0df9',
+  ]);
+  const jasonHashes = new Set([
+    '1ca1fcee',
+    'cbab9d66',
+    '6d06ef96',
+    'a986bde5',
+  ]);
+  const hephaistosMap = new Map([
+    ['7acac845', 'villa-hephaistos-100'],
+    ['7287b670', 'villa-hephaistos-101'],
+    ['388f73ee', 'villa-hephaistos-102'],
+    ['03449a6b', 'villa-hephaistos-103'],
+    ['01ff6bdd', 'villa-hephaistos-104'],
+  ]);
+  const achilleMap = new Map([
+    ['c5ec594d', 'villa-achille-105'],
+    ['c9d71055', 'villa-achille-106'],
+    ['6b966d7b', 'villa-achille-107'],
+    ['5d3d2c45', 'villa-achille-108'],
+    ['a98adca1', 'villa-achille-109'],
+  ]);
+  const presentationMatch = path
+    .basename(withoutExt)
+    .match(/^Yassine_Mseddi_Architecte_Pr_sentation__(\d+)__([a-f0-9]+)$/i);
+  const timestampedPresentationMatch = path
+    .basename(withoutExt)
+    .match(/^Yassine_Mseddi_Architecte_Pr_sentation_-_[^_]+_([a-f0-9]+)$/i);
   if (presentationMatch) {
-    rawSlug = `project-plate-${presentationMatch[1]}`;
+    const [, plateNum, plateHash] = presentationMatch;
+    const normalizedHash = plateHash.toLowerCase();
+    if (artemisHashes.has(normalizedHash)) {
+      rawSlug = `villa-artemis-${plateNum}`;
+    } else if (heraHashes.has(normalizedHash)) {
+      rawSlug = `villa-hera-${plateNum}`;
+    } else if (demeterHashes.has(normalizedHash)) {
+      rawSlug = `villa-demeter-${plateNum}`;
+    } else if (hestiaHashes.has(normalizedHash)) {
+      rawSlug = `villa-hestia-${plateNum}`;
+    } else if (aresHashes.has(normalizedHash)) {
+      rawSlug = `villa-ares-${plateNum}`;
+    } else if (hebeHashes.has(normalizedHash)) {
+      rawSlug = `villa-hebe-${plateNum}`;
+    } else if (persephoneHashes.has(normalizedHash)) {
+      rawSlug = `villa-persephone-${plateNum}`;
+    } else if (dionysosHashes.has(normalizedHash)) {
+      rawSlug = `villa-dionysos-${plateNum}`;
+    } else if (aphroditeHashes.has(normalizedHash)) {
+      rawSlug = `villa-aphrodite-${plateNum}`;
+    } else if (rheaHashes.has(normalizedHash)) {
+      rawSlug = `villa-rhea-${plateNum}`;
+    } else if (jasonHashes.has(normalizedHash)) {
+      rawSlug = `villa-jason-${plateNum}`;
+    } else if (hephaistosMap.has(normalizedHash)) {
+      rawSlug = hephaistosMap.get(normalizedHash);
+    } else if (achilleMap.has(normalizedHash)) {
+      rawSlug = achilleMap.get(normalizedHash);
+    } else {
+      rawSlug = `project-plate-${plateNum}`;
+    }
+  } else if (timestampedPresentationMatch) {
+    const tsHash = timestampedPresentationMatch[1].toLowerCase();
+    if (hephaistosMap.has(tsHash)) {
+      rawSlug = hephaistosMap.get(tsHash);
+    } else if (achilleMap.has(tsHash)) {
+      rawSlug = achilleMap.get(tsHash);
+    }
+  } else if (normalized.startsWith('hero/hero_atelier_architecture_')) {
+    rawSlug = 'hero-atelier-architecture';
   } else if (normalized.startsWith('hero/hero_mediterranean_luxury_villa_')) {
     rawSlug = 'hero-mediterranean-luxury-villa';
   } else if (normalized.startsWith('hero/hero_mediterranean_villa_')) {

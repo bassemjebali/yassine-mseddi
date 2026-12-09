@@ -208,9 +208,18 @@ export function ProjectDetailModal({
 
           {(() => {
             const indexedGallery = project.gallery.map((item, idx) => ({ item, idx }));
-            const standardItems = indexedGallery.filter(({ item }) => item.aspect !== '9/16');
-            const portraitItems = indexedGallery.filter(({ item }) => item.aspect === '9/16');
+            const allPortraitItems = indexedGallery.filter(({ item }) => item.aspect === '9/16');
+            const portraitItems = allPortraitItems.length >= 2 ? allPortraitItems : [];
+            const standardItems =
+              portraitItems.length >= 2
+                ? indexedGallery.filter(({ item }) => item.aspect !== '9/16')
+                : indexedGallery;
             const hasMixedPortraitSection = portraitItems.length > 0 && standardItems.length > 0;
+
+            const nonUltraWideStandardCount = standardItems.filter(({ item }) => {
+              const m = IMAGE_MANIFEST[item.src];
+              return !(m && m.width / m.height >= 2.5);
+            }).length;
 
             return (
               <div className="space-y-8 lg:space-y-12">
@@ -218,37 +227,56 @@ export function ProjectDetailModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
                     {standardItems.map(({ item, idx }, standardIdx) => {
                       const itemMeta = IMAGE_MANIFEST[item.src];
+                      const isUltraWide = Boolean(
+                        itemMeta && itemMeta.width / itemMeta.height >= 2.5
+                      );
                       const isLeadWide =
+                        !isUltraWide &&
                         !hasMixedPortraitSection &&
                         standardIdx === 0 &&
-                        standardItems.length % 2 === 1 &&
+                        nonUltraWideStandardCount % 2 === 1 &&
                         (itemMeta?.width ?? 0) >= 1000;
+                      const spanFullRow = isUltraWide || isLeadWide;
                       return (
                         <figure
                           key={`${item.src}-${idx}`}
-                          className={`space-y-3 group ${isLeadWide ? 'md:col-span-2' : ''}`}
+                          className={`space-y-3 group ${spanFullRow ? 'md:col-span-2' : ''}`}
                         >
                           <button
                             type="button"
                             onClick={() => setLightboxIndex(idx)}
                             aria-label={`Agrandir : ${item.caption}`}
                             className={`w-full block overflow-hidden bg-[#C1C4C8]/30 cursor-pointer ${
-                              isLeadWide
-                                ? 'aspect-[16/10]'
-                                : hasMixedPortraitSection
-                                  ? 'aspect-[16/10]'
-                                  : item.aspect === '3/4'
-                                    ? 'aspect-[3/4]'
-                                    : item.aspect === '16/9'
-                                      ? 'aspect-[16/9]'
-                                      : 'aspect-[4/3]'
+                              isUltraWide
+                                ? (itemMeta?.height ?? 516) <= 300
+                                  ? 'aspect-[1920/285]'
+                                  : (itemMeta?.height ?? 516) <= 360
+                                    ? 'aspect-[1920/312]'
+                                    : (itemMeta?.height ?? 516) <= 420
+                                      ? 'aspect-[1920/382]'
+                                      : 'aspect-[1920/516]'
+                                : isLeadWide
+                                  ? itemMeta && itemMeta.width / itemMeta.height < 1.35
+                                    ? 'aspect-[4/3]'
+                                    : 'aspect-[16/10]'
+                                  : hasMixedPortraitSection
+                                    ? 'aspect-[16/10]'
+                                    : item.aspect === '9/16'
+                                      ? 'aspect-[9/16]'
+                                      : item.aspect === '3/4'
+                                        ? 'aspect-[3/4]'
+                                        : item.aspect === '1/1'
+                                          ? 'aspect-square'
+                                          : item.aspect === '16/9'
+                                            ? 'aspect-[16/9]'
+                                            : 'aspect-[4/3]'
                             }`}
                           >
                             <ArchImage
                               src={item.src}
                               alt={item.alt}
                               sizes={
-                                isLeadWide
+                                spanFullRow
                                   ? '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1439px) calc(100vw - 112px), 1328px'
                                   : '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1439px) calc(50vw - 80px), 640px'
                               }
